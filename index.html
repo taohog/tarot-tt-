@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TT 塔羅占卜｜專屬解惑預約</title>
+    <title>付款成功</title>
     <style>
         * {
             margin: 0;
@@ -12,70 +12,63 @@
             font-family: 'PingFang SC', 'Microsoft JhengHei', sans-serif;
         }
         body {
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            color: #fff;
             min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a2e;
+            background-image: url('img1.jpg');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            background-color: rgba(26, 26, 46, 0.85);
+            padding: 1rem;
+        }
+        .success-card {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
             text-align: center;
-            padding: 2rem 1rem;
+            max-width: 400px;
+            width: 100%;
         }
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-        h1 {
-            font-size: 2rem;
+        .title {
+            font-size: 1.8rem;
+            color: #ffd700;
+            font-weight: bold;
             margin-bottom: 1rem;
-            color: #e94560;
         }
         .subtitle {
-            font-size: 1.1rem;
-            color: #aaa;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+        .desc {
+            font-size: 0.95rem;
+            color: #ccc;
             margin-bottom: 2rem;
-            line-height: 1.6;
         }
-        .price-card {
-            background: rgba(255,255,255,0.05);
-            border-radius: 16px;
-            padding: 2rem;
-            margin-bottom: 2rem;
-            border: 1px solid rgba(233, 69, 96, 0.3);
-        }
-        .price {
-            font-size: 2.5rem;
-            color: #e94560;
-            margin: 1rem 0;
-        }
-        .btn-book {
+        .btn-confirm {
             display: inline-block;
-            background: #e94560;
-            color: white;
-            padding: 1rem 2rem;
+            background: #ffd700;
+            color: #1a1a2e;
+            padding: 1rem 2.5rem;
             border-radius: 50px;
             text-decoration: none;
             font-size: 1.1rem;
             font-weight: bold;
-            transition: all 0.3s ease;
-            cursor: pointer;
             border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
         }
-        .btn-book:hover {
-            background: #ff6b81;
+        .btn-confirm:hover {
+            background: #fff1a0;
             transform: translateY(-2px);
-        }
-        .footer {
-            margin-top: 3rem;
-            color: #777;
-            font-size: 0.9rem;
-        }
-        /* 新增图片样式，让图片适配手机 */
-        .content-img {
-            max-width: 100%;
-            border-radius: 12px;
-            margin: 1.5rem 0;
         }
     </style>
 
-    <!-- TT 收款像素代码 -->
+    <!-- TT 收款像素 -->
     <script>
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -93,46 +86,24 @@
     /></noscript>
 </head>
 <body>
-    <div class="container">
-        <h1>🔮 TT 塔羅占卜｜專屬解惑預約</h1>
-        <p class="subtitle">
-            感情、事業、財運困惑？<br>
-            讓 TT 為你解讀牌面，找到方向與答案
-        </p>
-
-        <!-- 图片1：放在介绍文字下面 -->
-        <img src="img1.jpg" alt="塔罗占卜场景" class="content-img">
-
-        <div class="price-card">
-            <h2>一對一塔羅占卜服務</h2>
-            <div class="price">HK$388 / 次</div>
-            <p style="color:#ccc; margin-bottom:1.5rem;">
-                ✅ 30分鐘一對一線上解讀<br>
-                ✅ 事業/感情/財運 全方面分析<br>
-                ✅ 後續1次簡單跟進解答
-            </p>
-            <!-- 图片2：放在服务介绍下面 -->
-            <img src="img2.jpg" alt="服务说明" class="content-img">
-
-            <button class="btn-book" onclick="trackPurchase()">立即預約占卜</button>
-        </div>
-
-        <div class="footer">
-            <p>預約後請主動聯繫客服提供預約資訊</p>
-            <p>© 2025 TT 塔羅占卜工作室</p>
-        </div>
+    <div class="success-card">
+        <div class="title">付款成功</div>
+        <div class="subtitle">請點擊下方按鈕</div>
+        <div class="desc">我們將優先為您安排專屬服務🔮</div>
+        <a href="https://wa.me/8615913204437?text=我已點擊已付款按鈕，請開始占卜" 
+           class="btn-confirm" 
+           onclick="triggerPurchase()">
+            我已付款，立即確認
+        </a>
     </div>
 
     <script>
-    function trackPurchase() {
-        fbq('track', 'Purchase', {
-            value: 388,
-            currency: 'HKD'
-        });
-        // 后续可替换为你的WhatsApp链接，例如：
-        // window.location.href = "https://wa.me/你的号码?text=我想预约TT塔罗占卜";
-        alert('感謝預約！請聯繫客服完成預約流程');
-    }
+        function triggerPurchase() {
+            fbq('track', 'Purchase', {
+                value: 388,
+                currency: 'HKD'
+            });
+        }
     </script>
 </body>
 </html>
